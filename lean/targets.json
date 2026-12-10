@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021015-F493-minadiaz-rubin-2025-chebyshev-faber-equipotential",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K\\subset\\mathbb{C}$ be a compact set of positive logarithmic capacity with simply connected exterior $\\Omega$ (including infinity). For an infinite compact set $E$, write $T_{n,E}$ for its monic degree-$n$ Chebyshev polynomial, the monic degree-$n$ polynomial of least supremum norm on $E$. Let $\\widehat F_n$ be the monic Faber polynomial for the normalized exterior map of $K$, and let $L_r$ be the Green-function equipotential of level $\\log r$ in $\\Omega$.\n\nFor each integer $n\\ge 1$, if $T_{n,K}=\\widehat F_n$, must\n$$\nT_{n,L_r}=\\widehat F_n \\qquad\\text{for every real }r>1\n$$\nhold for that degree?",
+          "title": "Chebyshev–Faber Equality on Equipotentials (Miña-Díaz–Rubin Problem 2.2, Simply Connected Exterior)",
+          "value": "Theorem 2.1 gives convergence of $T_{n,L_r}$ to $\\widehat F_n$ as $r$ tends to infinity. Problem 2.2 asks whether equality on the initial compact set forces exact equality at every finite level."
+        },
+        "zh": {
+          "statement": "设 $K\\subset\\mathbb{C}$ 为对数容量为正的紧集，其外域 $\\Omega$（计入无穷远点）是单连通的。对含无穷多个点的紧集 $E$，以 $T_{n,E}$ 表示其 $n$ 次首一切比雪夫多项式，即在 $E$ 上达到最小上确界范数的 $n$ 次首一多项式。设 $\\widehat F_n$ 为 $K$ 的正规化外域映射所对应的 $n$ 次首一法贝尔多项式，$L_r$ 为 $\\Omega$ 的格林函数取值为 $\\log r$ 的等势曲线。\n\n对每个整数 $n\\ge 1$，如果 $T_{n,K}=\\widehat F_n$，是否必有\n$$\nT_{n,L_r}=\\widehat F_n \\qquad\\text{对每个实数 }r>1\n$$\n成立？",
+          "title": "Miña-Díaz–Rubin 问题 2.2 的单连通外域情形（等势曲线上的切比雪夫与法贝尔多项式）",
+          "value": "定理 2.1 给出 $r$ 趋于无穷时 $T_{n,L_r}$ 收敛到 $\\widehat F_n$。问题 2.2 问的是，两种多项式在原紧集上相等时，是否在每一条有限半径的等势曲线上也精确相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Erwin Miña-Díaz",
+          "Olof Rubin"
+        ],
+        "locator": "Section 2, Problem 2.2, printed and PDF p. 5. See Section 1, pp. 1–2 and (1.2)–(1.4), for the exterior and equipotentials, and Section 2, p. 4, for the monic Faber normalization.",
+        "path": "README.md",
+        "prior_credit": "Miña-Díaz and Rubin posed the general question in Problem 2.2. The TrureTuring team gives a Lean counterexample in degree one at radius two with simply connected exterior. That instance also refutes the universal assertion in the paper.",
+        "revision": "882066e26deaface1e6d8641f8ce4384656b5ddc",
+        "sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7"
+      },
+      "state": "preparing",
+      "target_digest": "861e7b6fc6db7f1f0567de7748e09892cc23955fce26a3a5425252e911a153b9"
+    }
+  }
 }
