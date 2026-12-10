@@ -24,6 +24,30 @@
           "value": "定理 2.1 给出 $r$ 趋于无穷时 $T_{n,L_r}$ 收敛到 $\\widehat F_n$。问题 2.2 问的是，两种多项式在原紧集上相等时，是否在每一条有限半径的等势曲线上也精确相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The compact set expresses the initial hypothesis. The open exterior condition and the conclusion use strict radius greater than one, and the bound beyond radius two specifies only the behavior near infinity. The question starts with degree one.",
+        "correspondence": {
+          "conclusion": "Given Faber normalization and Chebyshev minimization on the filled initial compact set, the positive Lean proposition demands Chebyshev minimization of the same polynomial on the image of every circle of real radius greater than one.",
+          "correspondence": "Filling bounded complementary components preserves polynomial supremum norms. On each compact infinite set involved, uniqueness of the monic minimizer identifies the Lean Chebyshev predicate with equality to the named Chebyshev polynomial.",
+          "definitions": "The conformal inverse parametrizes the exterior and its Green levels. The monic Faber condition describes the polynomial part at infinity, and the Chebyshev condition compares all real uniform bounds of monic polynomials of the same degree.",
+          "hypotheses": "The frozen statement restricts the exterior to be simply connected on the sphere. Its complex differentiability, injectivity, compact image complement, and positive normalized leading slope express that conformal exterior model.",
+          "reviewer": "site-review-2teY8NVEOnQeFNAefvfPTREA4aJKAfeUMVyd4bz5PaY",
+          "scope": "The manuscript and target give the simply connected exterior case of the paper’s more general compact-set question. An admissible counterexample within this case refutes the general assertion, and a positive result for this case would establish this case.",
+          "source_statement": "Problem 2.2 asks whether the monic Faber polynomial that equals the Chebyshev polynomial of the initial compact set at a chosen positive degree remains Chebyshev at that degree on every exterior equipotential."
+        },
+        "dependencies": "The frozen statement uses Mathlib, complex differentiation and topology, polynomial evaluation and degree, and a limit on the cobounded filter. The correspondence uses Laurent expansion, the maximum modulus principle, and the source’s uniqueness of the Chebyshev minimizer.",
+        "domains": "The inverse map is tested on the complex exterior of the unit disk, including its normalized behavior at infinity. The degree is a positive natural number, the polynomials have complex coefficients, and the radii and uniform bounds are real.",
+        "evidence": {
+          "audit_sha256": "1cdd56723369637c1a18ec310b21e8a3e82a9faee47a11e6f211145c16c38161",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47f3f81f73a8f4d3271ca3e51d0bfd33c7b8a785be011395dc323610e9a2b3f2"
+        },
+        "nonvacuity": "A positive-capacity compact set is infinite, and the holomorphic injective inverse map sends each radius greater than one circle to a compact infinite curve. The identity exterior map is admissible, with the monomials providing initial equality on the closed unit disk.",
+        "preparer": "site-publication-882066e26deaface1e6d8641f8ce4384656b5ddc",
+        "reviewer": "site-review-2teY8NVEOnQeFNAefvfPTREA4aJKAfeUMVyd4bz5PaY",
+        "source_sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7",
+        "target_digest": "861e7b6fc6db7f1f0567de7748e09892cc23955fce26a3a5425252e911a153b9"
+      },
       "source": {
         "authors": [
           "Erwin Miña-Díaz",
@@ -35,7 +59,7 @@
         "revision": "882066e26deaface1e6d8641f8ce4384656b5ddc",
         "sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "861e7b6fc6db7f1f0567de7748e09892cc23955fce26a3a5425252e911a153b9"
     }
   }

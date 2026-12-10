@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an infinite compact set $E$, write $T_{n,E}$ for its monic degree-$n$ Chebyshev polynomial, the monic degree-$n$ polynomial of least supremum norm on $E$.",
+      "id": "chebyshev-minimizer",
+      "lean_fragment": "  p.Monic ∧ p.natDegree = n ∧\n    ∀ q : Polynomial ℂ, q.Monic → q.natDegree = n →\n      ∀ M : ℝ, (∀ z ∈ E, ‖q.eval z‖ ≤ M) → ∀ z ∈ E, ‖p.eval z‖ ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It assumes $\\kappa>0$, holomorphicity and injectivity on $D=\\{w\\in\\mathbb C:|w|>1\\}$, compactness of $\\mathbb C\\setminus\\psi(D)$, and a uniform bound $|\\psi(w)-\\kappa w|\\le C$ for $|w|>2$ for some real $C$.",
+      "id": "normalized-exterior",
+      "lean_fragment": "  ∀ (ψ : ℂ → ℂ) (κ : ℝ), 0 < κ →\n    DifferentiableOn ℂ ψ {w | 1 < ‖w‖} →\n    Set.InjOn ψ {w | 1 < ‖w‖} →\n    IsCompact (ψ '' {w | 1 < ‖w‖})ᶜ →\n    (∃ C : ℝ, ∀ w : ℂ, 2 < ‖w‖ → ‖ψ w - (κ : ℂ) * w‖ ≤ C) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It uses the filled compact set $\\mathbb C\\setminus\\psi(D)$, which has the same polynomial sup norms as $K$ by the maximum modulus principle.",
+      "id": "filled-compact-set",
+      "lean_fragment": "      FaberEquipotentialTarget.IsChebyshev (ψ '' {w | 1 < ‖w‖})ᶜ n F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The monic degree-$n$ polynomial $\\widehat F_n$ is characterized by $\\widehat F_n(\\psi(w))-(\\kappa w)^n\\to 0$ as $|w|\\to\\infty$.",
+      "id": "monic-faber-normalization",
+      "lean_fragment": "  F.Monic ∧ F.natDegree = n ∧\n    Filter.Tendsto (fun w => F.eval (ψ w) - ((κ : ℂ) * w) ^ n)\n      (Bornology.cobounded ℂ) (nhds 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, if $T_{n,K}=\\widehat F_n$, must",
+      "id": "fixed-degree-antecedent",
+      "lean_fragment": "    ∀ (n : ℕ) (F : Polynomial ℂ), 1 ≤ n →\n      FaberEquipotentialTarget.IsMonicFaber ψ κ n F →\n      FaberEquipotentialTarget.IsChebyshev (ψ '' {w | 1 < ‖w‖})ᶜ n F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equipotential is $L_r=\\psi(\\{w:|w|=r\\})$.",
+      "id": "equipotential-definition",
+      "lean_fragment": "        FaberEquipotentialTarget.IsChebyshev (ψ '' Metric.sphere 0 r) n F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_{n,L_r}=\\widehat F_n \\qquad\\text{for every real }r>1",
+      "id": "all-radii-conclusion",
+      "lean_fragment": "      ∀ r : ℝ, 1 < r →\n        FaberEquipotentialTarget.IsChebyshev (ψ '' Metric.sphere 0 r) n F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-882066e26deaface1e6d8641f8ce4384656b5ddc",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the implication for simply connected exteriors using the normalized conformal inverse map, monic Faber asymptotics, and Chebyshev minimization on the filled compact set and on each equipotential.",
+      "credit": "Erwin Miña-Díaz and Olof Rubin posed Problem 2.2 in arXiv:2505.03967v1. The cited TrureTuring declaration supplies the later formal refutation in degree one at level radius two.",
+      "motivation": "Theorem 2.1 gives convergence to the monic Faber polynomial as the exterior level tends to infinity. Problem 2.2 asks whether equality on the initial compact set already yields exact equality at every finite exterior level for the same degree.",
+      "statement": "Let $K\\subset\\mathbb{C}$ be a compact set of positive logarithmic capacity with simply connected exterior $\\Omega$ (including infinity). For an infinite compact set $E$, write $T_{n,E}$ for its monic degree-$n$ Chebyshev polynomial, the monic degree-$n$ polynomial of least supremum norm on $E$. Let $\\widehat F_n$ be the monic Faber polynomial for the normalized exterior map of $K$, and let $L_r$ be the Green-function equipotential of level $\\log r$ in $\\Omega$.\n\nFor each integer $n\\ge 1$, if $T_{n,K}=\\widehat F_n$, must\n$$\nT_{n,L_r}=\\widehat F_n \\qquad\\text{for every real }r>1\n$$\nhold for that degree?",
+      "title": "Chebyshev–Faber Equality on Equipotentials (Miña-Díaz–Rubin Problem 2.2, Simply Connected Exterior)"
+    },
+    "zh": {
+      "contribution": "本目标以正规化外域映射的逆映射表述单连通外域情形，用无穷远渐近条件刻画首一法贝尔多项式，并在填充紧集和每条等势曲线上比较首一多项式的上确界范数。",
+      "credit": "Erwin Miña-Díaz 与 Olof Rubin 在 arXiv:2505.03967v1 提出问题 2.2。引用的 TrureTuring 声明给出随后完成的形式化否证，反例次数为一，等势半径为二。",
+      "motivation": "定理 2.1 给出外部等势曲线的切比雪夫多项式在半径趋于无穷时收敛到首一法贝尔多项式。问题 2.2 追问在原紧集上已知等式的同一次数，是否在每个有限外部半径上也成立。",
+      "statement": "设 $K\\subset\\mathbb{C}$ 为对数容量为正的紧集，其外域 $\\Omega$（计入无穷远点）是单连通的。对含无穷多个点的紧集 $E$，以 $T_{n,E}$ 表示其 $n$ 次首一切比雪夫多项式，即在 $E$ 上达到最小上确界范数的 $n$ 次首一多项式。设 $\\widehat F_n$ 为 $K$ 的正规化外域映射所对应的 $n$ 次首一法贝尔多项式，$L_r$ 为 $\\Omega$ 的格林函数取值为 $\\log r$ 的等势曲线。\n\n对每个整数 $n\\ge 1$，如果 $T_{n,K}=\\widehat F_n$，是否必有\n$$\nT_{n,L_r}=\\widehat F_n \\qquad\\text{对每个实数 }r>1\n$$\n成立？",
+      "title": "Miña-Díaz–Rubin 问题 2.2 的单连通外域情形（等势曲线上的切比雪夫与法贝尔多项式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021015-F493-minadiaz-rubin-2025-chebyshev-faber-equipotential",
+  "review_scope": {
+    "boundary_cases": "The compact set expresses the initial hypothesis. The open exterior condition and the conclusion use strict radius greater than one, and the bound beyond radius two specifies only the behavior near infinity. The question starts with degree one.",
+    "correspondence": {
+      "conclusion": "Given Faber normalization and Chebyshev minimization on the filled initial compact set, the positive Lean proposition demands Chebyshev minimization of the same polynomial on the image of every circle of real radius greater than one.",
+      "correspondence": "Filling bounded complementary components preserves polynomial supremum norms. On each compact infinite set involved, uniqueness of the monic minimizer identifies the Lean Chebyshev predicate with equality to the named Chebyshev polynomial.",
+      "definitions": "The conformal inverse parametrizes the exterior and its Green levels. The monic Faber condition describes the polynomial part at infinity, and the Chebyshev condition compares all real uniform bounds of monic polynomials of the same degree.",
+      "hypotheses": "The frozen statement restricts the exterior to be simply connected on the sphere. Its complex differentiability, injectivity, compact image complement, and positive normalized leading slope express that conformal exterior model.",
+      "reviewer": "site-review-2teY8NVEOnQeFNAefvfPTREA4aJKAfeUMVyd4bz5PaY",
+      "scope": "The manuscript and target give the simply connected exterior case of the paper’s more general compact-set question. An admissible counterexample within this case refutes the general assertion, and a positive result for this case would establish this case.",
+      "source_statement": "Problem 2.2 asks whether the monic Faber polynomial that equals the Chebyshev polynomial of the initial compact set at a chosen positive degree remains Chebyshev at that degree on every exterior equipotential."
+    },
+    "dependencies": "The frozen statement uses Mathlib, complex differentiation and topology, polynomial evaluation and degree, and a limit on the cobounded filter. The correspondence uses Laurent expansion, the maximum modulus principle, and the source’s uniqueness of the Chebyshev minimizer.",
+    "domains": "The inverse map is tested on the complex exterior of the unit disk, including its normalized behavior at infinity. The degree is a positive natural number, the polynomials have complex coefficients, and the radii and uniform bounds are real.",
+    "nonvacuity": "A positive-capacity compact set is infinite, and the holomorphic injective inverse map sends each radius greater than one circle to a compact infinite curve. The identity exterior map is admissible, with the monomials providing initial equality on the closed unit disk.",
+    "preparer": "site-publication-882066e26deaface1e6d8641f8ce4384656b5ddc",
+    "reviewer": "site-review-2teY8NVEOnQeFNAefvfPTREA4aJKAfeUMVyd4bz5PaY",
+    "source_sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7",
+    "target_digest": "861e7b6fc6db7f1f0567de7748e09892cc23955fce26a3a5425252e911a153b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Erwin Miña-Díaz",
+      "Olof Rubin"
+    ],
+    "locator": "Section 2, Problem 2.2, printed and PDF p. 5. See Section 1, pp. 1–2 and (1.2)–(1.4), for the exterior and equipotentials, and Section 2, p. 4, for the monic Faber normalization.",
+    "path": "README.md",
+    "prior_credit": "Miña-Díaz and Rubin posed the general question in Problem 2.2. The TrureTuring team gives a Lean counterexample in degree one at radius two with simply connected exterior. That instance also refutes the universal assertion in the paper.",
+    "revision": "882066e26deaface1e6d8641f8ce4384656b5ddc",
+    "sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7"
+  },
+  "source_digest": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7",
+  "sources": {
+    "README.md": {
+      "sha256": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Filter Metric Polynomial\nopen scoped Topology\n\n/-- A monic degree-n polynomial of least sup norm on E. -/\ndef FaberEquipotentialTarget.IsChebyshev (E : Set ℂ) (n : ℕ) (p : Polynomial ℂ) : Prop :=\n  p.Monic ∧ p.natDegree = n ∧\n    ∀ q : Polynomial ℂ, q.Monic → q.natDegree = n →\n      ∀ M : ℝ, (∀ z ∈ E, ‖q.eval z‖ ≤ M) → ∀ z ∈ E, ‖p.eval z‖ ≤ M\n\n/-- Monic Faber normalization for the inverse exterior map ψ of capacity κ. -/\ndef FaberEquipotentialTarget.IsMonicFaber\n    (ψ : ℂ → ℂ) (κ : ℝ) (n : ℕ) (F : Polynomial ℂ) : Prop :=\n  F.Monic ∧ F.natDegree = n ∧\n    Filter.Tendsto (fun w => F.eval (ψ w) - ((κ : ℂ) * w) ^ n)\n      (Bornology.cobounded ℂ) (nhds 0)\n\n/-- Miña-Díaz and Rubin, arXiv:2505.03967v1, Problem 2.2, PDF p. 5.\n    The domain here is the simply connected exterior described by the inverse map. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (ψ : ℂ → ℂ) (κ : ℝ), 0 < κ →\n    DifferentiableOn ℂ ψ {w | 1 < ‖w‖} →\n    Set.InjOn ψ {w | 1 < ‖w‖} →\n    IsCompact (ψ '' {w | 1 < ‖w‖})ᶜ →\n    (∃ C : ℝ, ∀ w : ℂ, 2 < ‖w‖ → ‖ψ w - (κ : ℂ) * w‖ ≤ C) →\n    ∀ (n : ℕ) (F : Polynomial ℂ), 1 ≤ n →\n      FaberEquipotentialTarget.IsMonicFaber ψ κ n F →\n      FaberEquipotentialTarget.IsChebyshev (ψ '' {w | 1 < ‖w‖})ᶜ n F →\n      ∀ r : ℝ, 1 < r →\n        FaberEquipotentialTarget.IsChebyshev (ψ '' Metric.sphere 0 r) n F\n",
+    "state": "preparing",
+    "target_digest": "861e7b6fc6db7f1f0567de7748e09892cc23955fce26a3a5425252e911a153b9"
+  },
+  "target_id": "proposition"
+}
