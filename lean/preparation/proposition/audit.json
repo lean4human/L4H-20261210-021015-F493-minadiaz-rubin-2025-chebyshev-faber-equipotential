@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weak comparison of norms allows equality and ties in admissible bounds. The infinite-set condition in the paper supplies uniqueness of the polynomial.",
+      "clause": "chebyshev-minimizer",
+      "conclusion": "Evaluating the predicate on the filled compact set or on an equipotential identifies p with the corresponding unique monic minimizer.",
+      "definitions": "For compact nonempty E the continuous norm of q attains its maximum, so comparison to every uniform bound is equivalent to sup norm minimization.",
+      "dependencies": "The norm inequality uses pointwise evaluation of complex polynomials. The maxima on compact sets and uniqueness of the minimizing polynomial give the source interpretation.",
+      "hypotheses": "Monicity and exact natural degree are required both of p and of each competitor. The positive degree premise belongs to the enclosing target.",
+      "nonvacuity": "The monomial X to the power n is a monic degree-n competitor, and boundedness of a polynomial on a compact set gives a real comparison bound.",
+      "quantifiers": "The predicate compares the same p to every complex monic polynomial q of degree n and to every real uniform upper bound for q on E.",
+      "scope_and_credit": "The definition follows the paper’s first paragraph in §1 for the compact infinite sets used in the simply connected exterior case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exterior has strict modulus greater than one. The normalization bound uses the tail beyond modulus two, where the normalized Laurent correction is bounded.",
+      "clause": "normalized-exterior",
+      "conclusion": "A bounded correction near infinity yields a simple pole with leading coefficient κ, so the inverse exterior map has leading coefficient c=1/κ as in the source.",
+      "definitions": "The analytic inverse sends the exterior of the unit circle onto the unbounded exterior. The bounded Laurent correction gives ψ(w)=κw+O(1) at infinity.",
+      "dependencies": "The interpretation uses the Laurent characterization at infinity and the univalent holomorphic map on the exterior. Lean expresses them via differentiability, injectivity, compactness and the tail bound.",
+      "hypotheses": "Complex differentiability on the open exterior, injectivity on that domain, compactness of the image complement, and a positive real slope all occur explicitly.",
+      "nonvacuity": "For instance ψ(w)=w and κ=1 satisfy the exterior conditions with the closed unit disk as compact image complement and C=0.",
+      "quantifiers": "The outer quantifiers range over inverse maps ψ and their positive real slope κ. A single real C bounds the correction for every complex w of modulus greater than two.",
+      "scope_and_credit": "The paper identifies the conformal map in the simply connected case after (1.4). The manuscript and Lean target explicitly choose this case of Problem 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer boundary is contained in the original compact set. Applying maximum modulus on each bounded complementary component preserves the sup norm even when the components are present.",
+      "clause": "filled-compact-set",
+      "conclusion": "Equality of polynomial sup norms on the original and filled sets preserves the Chebyshev minimization premise for the same degree and the same polynomial.",
+      "definitions": "The complement of ψ(D) is the filled compact set whose open exterior is the unbounded component Ω. It contains the original K and fills its bounded complementary components.",
+      "dependencies": "The source uses the maximum modulus principle on p. 1 to identify the Chebyshev polynomials on K and its outer boundary, yielding the filled-set correspondence.",
+      "hypotheses": "Compactness of the complement is explicit at line 25. The extended conformal inverse gives a Green function with constant term minus log κ at infinity, corresponding to positive capacity κ.",
+      "nonvacuity": "A positive-capacity set has infinitely many points, and the identity exterior map gives the closed unit disk as one model of the filled compact set.",
+      "quantifiers": "For each input map the image complement is fixed throughout the antecedent, and the equality of norms under filling applies to every complex polynomial.",
+      "scope_and_credit": "This reformulation uses the source’s outer-boundary convention and compares exactly the initial compact-set hypothesis in the simply connected exterior case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cobounded filter uses the unbounded tail of the plane, so values assigned to ψ on the closed unit disk have no effect on the Faber condition.",
+      "clause": "monic-faber-normalization",
+      "conclusion": "The Laurent polynomial part leaves only decaying negative powers. The remaining polynomial is unique because a polynomial tending to zero at infinity must be identically zero.",
+      "definitions": "Multiplying the polynomial part of φ to the power n by c to the power minus n makes it monic. Substitution of z=ψ(w) changes that leading comparison term to (κw)^n.",
+      "dependencies": "The paper defines the monic normalization following (2.1) and exhibits the remainder as O(1/z) in (3.2) after choosing leading coefficient one.",
+      "hypotheses": "Lean requires that F is monic of exact degree n and uses the inverse exterior map and positive leading coefficient provided by the surrounding premises.",
+      "nonvacuity": "The polynomial part of the normalized Laurent expansion produces the required F for every positive degree. For the identity exterior map it is simply the monomial.",
+      "quantifiers": "For each input ψ, positive κ and fixed n, the predicate on F takes its limit over all complex w tending to infinity in norm.",
+      "scope_and_credit": "This condition encodes the paper’s monic Faber polynomial for the conformal exterior case, with κ the capacity and c its reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question uses n in the positive naturals. Degree zero corresponds to the monic constant one and the meaningful boundary begins with degree one.",
+      "clause": "fixed-degree-antecedent",
+      "conclusion": "Once a polynomial satisfies both predicates at the fixed n, the target asks whether that very polynomial has the Chebyshev property at each exterior level.",
+      "definitions": "IsMonicFaber picks the monic Faber polynomial for the exterior map and IsChebyshev on the compact complement expresses its equality with T for that degree.",
+      "dependencies": "The source’s minimizer uniqueness and the Laurent polynomial-part characterization turn the equality in Problem 2.2 into the two Lean predicates.",
+      "hypotheses": "The positive natural degree premise 1 ≤ n and the two predicate hypotheses state precisely the selected-degree initial equality used by the implication.",
+      "nonvacuity": "For the unit disk the monic Faber and Chebyshev polynomials agree at every positive degree, as the source notes for its circle example.",
+      "quantifiers": "A positive degree witnessing equality on the initial set is arbitrary but fixed before the radius is quantified. The same n appears in the antecedent and conclusion.",
+      "scope_and_credit": "Miña-Díaz and Rubin ask about the same degree in Problem 2.2. The later degree-one refutation is credited to the TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius-one circle is outside the specified open domain of the inverse map. Positive finite levels only use r>1 and require no boundary extension of ψ.",
+      "clause": "equipotential-definition",
+      "conclusion": "The final Chebyshev predicate is evaluated on this image set, which is the equipotential named L_r in the paper and in the frozen manuscript.",
+      "definitions": "The Lean sphere of radius r about zero is the set of complex w of norm r. Its ψ-image equals the exterior Green level at log r by φ=ψ inverse.",
+      "dependencies": "The distance from a complex number to zero is its modulus. The identification of the image with L_r uses the conformal inverse and g=log|φ|.",
+      "hypotheses": "The requirement r>1 places every point of the circle inside the analytic injective exterior where the relation between ψ and φ is valid.",
+      "nonvacuity": "For r>1 the circle is nonempty, compact and infinite, and its image has all three properties since the exterior map is continuous and injective there.",
+      "quantifiers": "For each real r in the conclusion the predicate uses exactly the image under the same ψ of the entire complex circle of radius r around zero.",
+      "scope_and_credit": "This circle parametrization belongs to the simply connected exterior case. The more general source defines the same levels by the Green function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication quantifies finite radii strictly above one and treats the initial compact set in its antecedent. The limit as r tends to infinity is the related theorem from §2.",
+      "clause": "all-radii-conclusion",
+      "conclusion": "The proposition asserts the forward implication from initial equality to exact equality at each finite exterior radius. The answer file supplies its negation.",
+      "definitions": "On the compact infinite curve L_r, the Lean assertion that F is Chebyshev is equivalent to equality between F and the unique monic minimizer T for that curve.",
+      "dependencies": "Identification of the conclusion uses the unique Chebyshev polynomial on each compact infinite image circle and the unchanged monic Faber normalization.",
+      "hypotheses": "The same ψ, κ, n and F of the antecedent are carried into the conclusion. There is no further premise about largeness beyond r>1.",
+      "nonvacuity": "All positive exterior radii occur for an admissible conformal map, and the fixed counterexample uses the allowed radius two and degree one.",
+      "quantifiers": "Every real r strictly greater than one is quantified after the fixed positive degree, the Faber polynomial, and the compact-set Chebyshev hypothesis.",
+      "scope_and_credit": "Problem 2.2 is the source of this implication. The fixed TrureTuring result : ¬ claim provides the later negative answer using the same hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47f3f81f73a8f4d3271ca3e51d0bfd33c7b8a785be011395dc323610e9a2b3f2",
+  "repository": "lean4human/L4H-20261210-021015-F493-minadiaz-rubin-2025-chebyshev-faber-equipotential",
+  "reviewer_operation": "site-review-2teY8NVEOnQeFNAefvfPTREA4aJKAfeUMVyd4bz5PaY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The corresponding clauses account for the domains, Chebyshev minimization, monic Faber normalization, initial equality at a fixed positive degree, the Green-function level set, and the conclusion for every real r>1 at that same degree. The simply connected exterior restriction is explicit in the manuscript and is implemented by the normalized univalent inverse map with compact image complement. Filling bounded complementary components preserves the polynomial norms in the initial equality. The proposition registers the forward implication asked about in Problem 2.2, and its negation is addressed by the separate fixed upstream proof.",
+  "source_digest": "df7dcfd9ca831e9f05bba9ec67f186762eb543f809c85825ad22054690e868d7",
+  "target_id": "proposition"
+}
